@@ -68,6 +68,18 @@ digraph tdd_cycle {
 }
 ```
 
+## Environment Preconditions
+
+In Python workspace/monorepo projects, first converge environment:
+```bash
+uv sync --all-packages
+# Run tests with:
+uv run --all-packages pytest <test-path-or-node>
+# Run implementation checks with:
+uv run --all-packages python -m <module-or-script>
+```
+A RED step is invalid if environment is unconverged.
+
 ### RED - Write Failing Test
 
 Write one minimal test showing what should happen.

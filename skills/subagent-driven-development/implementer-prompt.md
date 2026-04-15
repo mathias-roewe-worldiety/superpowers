@@ -38,6 +38,11 @@ Task tool (general-purpose):
 
     Work from: [directory]
 
+    Run tests with: [test command]
+    Run linter with: [lint command]
+
+    Run commands with: [command instructions]
+
     **While you work:** If you encounter something unexpected or unclear, **ask questions**.
     It's always OK to pause and clarify. Don't guess or make assumptions.
 

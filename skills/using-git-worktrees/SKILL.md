@@ -123,8 +123,7 @@ if [ -f package.json ]; then npm install; fi
 if [ -f Cargo.toml ]; then cargo build; fi
 
 # Python
-if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-if [ -f pyproject.toml ]; then poetry install; fi
+if [ -f pyproject.toml ]; then uv sync --all-packages; fi
 
 # Go
 if [ -f go.mod ]; then go mod download; fi
@@ -137,6 +136,14 @@ Run tests to ensure workspace starts clean:
 ```bash
 # Use project-appropriate command
 npm test / cargo test / pytest / go test ./...
+```
+
+**Rule**: Always run from the worktree root (.worktrees/<name>), not from package subdirectories.
+
+For Python, use the workspace-safe default:
+
+```bash
+uv run --all-packages pytest
 ```
 
 **If tests fail:** Report failures, ask whether to proceed or investigate.
@@ -205,6 +212,10 @@ Ready to implement <feature-name>
 - Create worktree without verifying it's ignored (project-local)
 - Skip baseline test verification
 - Proceed with failing tests without asking
+- Assume directory location when ambiguous
+- Run from outside the worktree root
+- Run in an unverified uv-environment (Python)
+- Skip CLAUDE.md check
 
 **Always:**
 - Run Step 0 detection first

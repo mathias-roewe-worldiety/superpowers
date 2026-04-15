@@ -19,9 +19,13 @@ Guide completion of development work by presenting clear options and handling ch
 
 **Before presenting options, verify tests pass:**
 
+For Python monorepos/workspaces, use:
+
 ```bash
-# Run project's test suite
-npm test / cargo test / pytest / go test ./...
+uv run --all-packages pytest
+# If imports fail or environment mismatch appears, run:
+uv sync --all-packages
+uv run --all-packages pytest
 ```
 
 **If tests fail:**

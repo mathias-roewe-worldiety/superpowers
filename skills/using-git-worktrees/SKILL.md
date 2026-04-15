@@ -110,8 +110,7 @@ if [ -f package.json ]; then npm install; fi
 if [ -f Cargo.toml ]; then cargo build; fi
 
 # Python
-if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-if [ -f pyproject.toml ]; then poetry install; fi
+if [ -f pyproject.toml ]; then uv sync --all-packages; fi
 
 # Go
 if [ -f go.mod ]; then go mod download; fi
@@ -119,15 +118,16 @@ if [ -f go.mod ]; then go mod download; fi
 
 ### 4. Verify Clean Baseline
 
-Run tests to ensure worktree starts clean:
+Run tests to ensure worktree starts clean.
+
+For Python, we want a workspace-safe default that verifies both tests and imports before starting work:
 
 ```bash
-# Examples - use project-appropriate command
-npm test
-cargo test
-pytest
-go test ./...
+# Python workspace-safe default
+uv run --all-packages pytest
 ```
+
+**Rule**: Always run from the worktree root (.worktrees/<name>), not from package subdirectories.
 
 **If tests fail:** Report failures, ask whether to proceed or investigate.
 
@@ -198,6 +198,8 @@ Ready to implement auth feature
 - Skip baseline test verification
 - Proceed with failing tests without asking
 - Assume directory location when ambiguous
+- Run from outside the worktree root
+- Run in an unverified uv-environment (Python)
 - Skip CLAUDE.md check
 
 **Always:**

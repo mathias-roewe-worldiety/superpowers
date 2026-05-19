@@ -140,7 +140,7 @@ npm test / cargo test / pytest / go test ./...
 
 **Rule**: Always run from the worktree root (.worktrees/<name>), not from package subdirectories.
 
-For Python, use the workspace-safe default:
+For Python, use repo-specific test commands like `just test` or `just test_python` if available. Otherwise use the workspace-safe default:
 
 ```bash
 uv run --all-packages pytest
